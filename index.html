@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SmartStick — تنفيذ مشاريع التخرج، Raspberry Pi، Arduino، وطباعة الستيكرات باحتراف." />
+  <title>SmartStick | مشاريع ذكية لمستقبل مشرق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Palette matched to logo: blue lead, green as soft accent */
+      --ink: #13202b;
+      --ink-soft: #3a4a58;
+      --muted: #6b7a88;
+      --line: rgba(19, 32, 43, 0.1);
+      --surface: #f4f7f9;
+      --surface-2: #e9eef2;
+      --white: #ffffff;
+      --blue: #1a94c8;
+      --blue-deep: #1478a6;
+      --blue-soft: #e8f4fa;
+      --green: #6fa82f;
+      --green-soft: #eef6e6;
+      --grad: linear-gradient(115deg, #1a94c8 0%, #2a9ab8 55%, #6fa82f 100%);
+      --grad-soft: linear-gradient(115deg, rgba(26, 148, 200, 0.14), rgba(111, 168, 47, 0.1));
+      --shadow: 0 16px 40px rgba(19, 32, 43, 0.07);
+      --nav-h: 76px;
+      --max: 1120px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      color: var(--ink);
+      background: var(--surface);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    .container {
+      width: min(100% - 2.5rem, var(--max));
+      margin-inline: auto;
+    }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: fixed;
+      inset-inline: 0;
+      top: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      transition: background .35s ease, box-shadow .35s ease, border-color .35s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav.is-scrolled {
+      background: rgba(244, 247, 249, 0.94);
+      backdrop-filter: blur(16px);
+      border-bottom-color: var(--line);
+      box-shadow: 0 8px 30px rgba(19, 32, 43, 0.04);
+    }
+
+    .nav-inner {
+      width: min(100% - 2.5rem, var(--max));
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .nav-brand img {
+      height: 48px;
+      width: auto;
+      transition: transform .3s ease;
+    }
+
+    .nav-brand:hover img { transform: scale(1.03); }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      position: relative;
+      transition: color .25s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: -6px;
+      height: 2px;
+      background: var(--grad);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .3s ease;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+    }
+
+    .btn-solid {
+      background: var(--blue);
+      color: var(--white);
+      padding: 0.85rem 1.5rem;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+
+    .btn-solid:hover {
+      background: var(--blue-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(26, 148, 200, 0.28);
+    }
+
+    .btn-line {
+      background: var(--white);
+      color: var(--blue-deep);
+      padding: 0.8rem 1.4rem;
+      border: 1.5px solid rgba(26, 148, 200, 0.35);
+    }
+
+    .btn-line:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue-deep);
+      transform: translateY(-2px);
+    }
+
+    .btn-accent {
+      background: var(--blue);
+      color: var(--white);
+      padding: 0.95rem 1.8rem;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+      box-shadow: 0 12px 28px rgba(26, 148, 200, 0.22);
+    }
+
+    .btn-accent:hover {
+      background: var(--blue-deep);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(20, 120, 166, 0.28);
+    }
+
+    .nav-cta { font-size: 0.88rem; padding: 0.7rem 1.15rem; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: calc(var(--nav-h) + 1.5rem) 0 3.5rem;
+      overflow: hidden;
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(180deg, #f8fafb 0%, var(--surface) 100%);
+    }
+
+    .hero-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.18;
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(19, 32, 43, 0.1) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+
+    .hero-glow { display: none; }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 2.5rem, 780px);
+      margin-inline: auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-visual {
+      position: relative;
+      width: min(82vw, 340px);
+      margin-bottom: 0.75rem;
+      display: grid;
+      place-items: center;
+      animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: auto;
+      margin-inline: auto;
+      border-radius: 0;
+      background: transparent;
+      animation: brandFloat 6.5s ease-in-out infinite;
+    }
+
+    .hero-brand {
+      font-family: "Noto Kufi Arabic", sans-serif;
+      font-size: clamp(2.4rem, 6.5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.85rem;
+      color: var(--blue);
+      animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+
+    .hero-brand span {
+      color: var(--green);
+    }
+
+    .hero-line {
+      width: 64px;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--blue);
+      margin-bottom: 1.25rem;
+      transform-origin: center;
+      animation: lineGrow 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+    }
+
+    .hero h1 {
+      font-family: "Noto Kufi Arabic", sans-serif;
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 0.85rem;
+      max-width: 22ch;
+      color: var(--ink);
+      animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 36ch;
+      margin-bottom: 1.85rem;
+      animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      justify-content: center;
+      animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 1.4rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      animation: scrollHint 2.2s ease-in-out infinite;
+    }
+
+    .hero-scroll i {
+      font-size: 0.85rem;
+      color: var(--blue);
+    }
+
+    /* ─── SECTION SHARED ─── */
+    section { padding: 6.5rem 0; }
+
+    .section-head {
+      margin-bottom: 3.25rem;
+      max-width: 34rem;
+    }
+
+    .section-head.center {
+      text-align: center;
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--blue-deep);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .section-head h2 {
+      font-family: "Noto Kufi Arabic", sans-serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.85rem;
+      color: var(--ink);
+    }
+
+    .section-head h2 em {
+      font-style: normal;
+      color: var(--blue);
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    /* ─── SERVICES ─── */
+    .services { background: var(--white); }
+
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 4.5rem 1.1fr 1.4fr auto;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--line);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s ease, transform .7s ease, background .3s ease;
+    }
+
+    .service-row.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .service-row:hover { background: linear-gradient(90deg, var(--blue-soft), transparent); }
+
+    .service-index {
+      width: 2.75rem;
+      height: 2.75rem;
+      display: grid;
+      place-items: center;
+      background: var(--blue-soft);
+      border: 1px solid rgba(26, 148, 200, 0.18);
+      color: var(--blue);
+      font-size: 1.05rem;
+    }
+
+    .service-row h3 {
+      font-family: "Noto Kufi Arabic", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .service-row p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .service-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      justify-content: flex-end;
+    }
+
+    .service-meta span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      border: 1px solid var(--line);
+      padding: 0.28rem 0.65rem;
+      background: var(--surface);
+    }
+
+    /* ─── PROOF ─── */
+    .proof {
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proof::before {
+      content: "";
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(26, 148, 200, 0.08), transparent 70%);
+      top: -140px;
+      left: -100px;
+      pointer-events: none;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .proof-points {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .proof-point {
+      display: grid;
+      grid-template-columns: 2.75rem 1fr;
+      gap: 1rem;
+      align-items: start;
+      padding: 0.85rem 1rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      opacity: 0;
+      transform: translateX(16px);
+      transition: opacity .65s ease, transform .65s ease, border-color .3s ease;
+    }
+
+    .proof-point.is-in {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .proof-point:hover { border-color: rgba(26, 148, 200, 0.35); }
+
+    .proof-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+      display: grid;
+      place-items: center;
+      background: var(--blue-soft);
+      border: 1px solid rgba(26, 148, 200, 0.18);
+      color: var(--blue);
+    }
+
+    .proof-icon i {
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .proof-point h3 {
+      font-family: "Noto Kufi Arabic", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: var(--ink);
+    }
+
+    .proof-point p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .proof-panel {
+      background: var(--white);
+      color: var(--ink);
+      padding: 2.25rem 2rem;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--blue);
+      box-shadow: var(--shadow);
+    }
+
+    .proof-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, var(--blue-soft) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .proof-panel > * { position: relative; z-index: 1; }
+
+    .proof-panel h3 {
+      font-family: "Noto Kufi Arabic", sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1.75rem;
+      color: var(--ink);
+    }
+
+    .metrics {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .metric {
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .metric:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .metric strong {
+      display: block;
+      font-family: "Noto Kufi Arabic", sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+      color: var(--blue);
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* ─── TECH ─── */
+    .tech { background: var(--white); }
+
+    .tech-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .tech-chip {
+      min-width: 140px;
+      padding: 1.1rem 1.25rem;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: transform .3s ease, border-color .3s ease, color .3s ease, background .3s ease;
+      opacity: 0;
+      transform: translateY(14px);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .tech-chip i {
+      font-size: 1.25rem;
+      color: var(--blue);
+    }
+
+    .tech-chip.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tech-chip:hover {
+      transform: translateY(-4px);
+      border-color: rgba(26, 148, 200, 0.4);
+      color: var(--blue-deep);
+      background: var(--blue-soft);
+    }
+
+    /* ─── PROCESS ─── */
+    .process {
+      background: var(--surface);
+      position: relative;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .step {
+      position: relative;
+      padding: 1.75rem 1.25rem 1.5rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .65s ease, transform .65s ease, border-color .3s ease;
+    }
+
+    .step.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .step:hover { border-color: rgba(26, 148, 200, 0.4); }
+
+    .step-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+      background: var(--blue-soft);
+      border: 1px solid rgba(26, 148, 200, 0.18);
+      color: var(--blue);
+      font-size: 1.05rem;
+    }
+
+    .step h3 {
+      font-family: "Noto Kufi Arabic", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ─── CONTACT ─── */
+    .contact {
+      position: relative;
+      overflow: hidden;
+      color: var(--ink);
+      background: var(--blue-soft);
+      padding: 6.5rem 0;
+      border-top: 1px solid rgba(26, 148, 200, 0.12);
+    }
+
+    .contact::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 50% 55% at 80% 20%, rgba(26, 148, 200, 0.14), transparent 60%),
+        radial-gradient(ellipse 40% 45% at 10% 90%, rgba(26, 148, 200, 0.08), transparent 55%);
+    }
+
+    .contact-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 640px;
+      margin-inline: auto;
+    }
+
+    .contact .eyebrow { color: var(--blue-deep); }
+
+    .contact h2 {
+      font-family: "Noto Kufi Arabic", sans-serif;
+      font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.9rem;
+      color: var(--ink);
+    }
+
+    .contact > .contact-inner > p,
+    .contact-inner > p {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      justify-content: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none;
+      background: var(--white);
+      border: 1px solid rgba(26, 148, 200, 0.2);
+      padding: 1.05rem 1.35rem;
+      min-width: 250px;
+      box-shadow: var(--shadow);
+      transition: transform .25s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .contact-link:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue);
+      box-shadow: 0 16px 36px rgba(26, 148, 200, 0.16);
+    }
+
+    .contact-link i {
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      color: var(--blue);
+      width: 1.5rem;
+      text-align: center;
+    }
+
+    .contact-link.whatsapp {
+      border-color: rgba(111, 168, 47, 0.28);
+    }
+
+    .contact-link.whatsapp i { color: var(--green); }
+
+    .contact-link.whatsapp:hover {
+      border-color: var(--green);
+      box-shadow: 0 16px 36px rgba(111, 168, 47, 0.14);
+    }
+
+    .contact-link small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-link strong {
+      font-family: "Noto Kufi Arabic", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .hours {
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hours i { color: var(--blue); }
+
+    /* ─── STORE ─── */
+    .store {
+      position: relative;
+      overflow: hidden;
+      padding: 5.5rem 0;
+      background: var(--blue-soft);
+      color: var(--ink);
+      border-top: 1px solid rgba(26, 148, 200, 0.12);
+      border-bottom: 1px solid rgba(26, 148, 200, 0.12);
+    }
+
+    .store::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 50% 60% at 90% 15%, rgba(26, 148, 200, 0.16), transparent 60%),
+        radial-gradient(ellipse 40% 50% at 5% 90%, rgba(26, 148, 200, 0.08), transparent 55%);
+      pointer-events: none;
+    }
+
+    .store-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .store .eyebrow {
+      color: var(--blue-deep);
+    }
+
+    .store h2 {
+      font-family: "Noto Kufi Arabic", sans-serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 0.85rem;
+      color: var(--ink);
+    }
+
+    .store h2 em {
+      font-style: normal;
+      color: var(--blue);
+    }
+
+    .store-copy {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 36ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .store-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .store-tags span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      border: 1px solid rgba(26, 148, 200, 0.2);
+      background: var(--white);
+      padding: 0.4rem 0.75rem;
+    }
+
+    .store-tags i { color: var(--blue); }
+
+    .store-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn-store {
+      background: var(--blue);
+      color: var(--white);
+      padding: 0.95rem 1.7rem;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+      box-shadow: 0 12px 28px rgba(26, 148, 200, 0.24);
+    }
+
+    .btn-store:hover {
+      background: var(--blue-deep);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(20, 120, 166, 0.3);
+    }
+
+    .btn-store i { font-size: 0.95rem; }
+
+    .store .btn-line {
+      background: var(--white);
+      color: var(--blue-deep);
+      border-color: rgba(26, 148, 200, 0.35);
+    }
+
+    .store .btn-line:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue-deep);
+    }
+
+    .store-panel {
+      background: var(--white);
+      border: 1px solid rgba(26, 148, 200, 0.18);
+      border-top: 3px solid var(--blue);
+      padding: 1.75rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .store-panel-top {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .store-panel-top img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+    }
+
+    .store-panel-top strong {
+      display: block;
+      font-family: "Noto Kufi Arabic", sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+      color: var(--ink);
+    }
+
+    .store-panel-top span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .store-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .store-stat strong {
+      display: block;
+      font-family: "Noto Kufi Arabic", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .store-stat span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .store.facebook {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .store.facebook::before {
+      background:
+        radial-gradient(ellipse 50% 55% at 10% 20%, rgba(26, 148, 200, 0.1), transparent 60%),
+        radial-gradient(ellipse 40% 45% at 95% 85%, rgba(26, 148, 200, 0.06), transparent 55%);
+    }
+
+    .store.facebook .store-panel {
+      border-top-color: #1877f2;
+    }
+
+    .store.facebook .store-tags i,
+    .store.facebook .store-stat strong {
+      color: #1877f2;
+    }
+
+    .btn-facebook {
+      background: #1877f2;
+      color: var(--white);
+      padding: 0.95rem 1.7rem;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+      box-shadow: 0 12px 28px rgba(24, 119, 242, 0.24);
+    }
+
+    .btn-facebook:hover {
+      background: #0f65d8;
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(24, 119, 242, 0.3);
+    }
+
+    .btn-facebook i { font-size: 1.05rem; }
+
+    .fb-badge {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      background: #e8f1ff;
+      border: 1px solid rgba(24, 119, 242, 0.2);
+      color: #1877f2;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #10202c;
+      color: rgba(255, 255, 255, 0.58);
+      padding: 2.5rem 0;
+      text-align: center;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(26, 148, 200, 0.15);
+    }
+
+    footer img {
+      height: 56px;
+      width: auto;
+      margin: 0 auto 0.9rem;
+      opacity: 0.95;
+    }
+
+    footer p + p { margin-top: 0.35rem; font-size: 0.8rem; color: rgba(255, 255, 255, 0.42); }
+
+    /* ─── MOTION ─── */
+    @keyframes brandFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.75; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+    }
+
+    @keyframes heroRise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lineGrow {
+      from { transform: scaleX(0); opacity: 0; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+
+    @keyframes scrollHint {
+      0%, 100% { opacity: 0.45; transform: translateX(-50%) translateY(0); }
+      50% { opacity: 1; transform: translateX(-50%) translateY(6px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-visual,
+      .hero-visual img,
+      .hero-brand,
+      .hero-line,
+      .hero h1,
+      .hero-copy,
+      .hero-actions,
+      .hero-glow,
+      .hero-scroll,
+      .service-row,
+      .proof-point,
+      .tech-chip,
+      .step {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+
+      .service-row {
+        grid-template-columns: 3rem 1fr;
+        gap: 0.75rem 1rem;
+      }
+
+      .service-row p { grid-column: 2; }
+      .service-meta {
+        grid-column: 2;
+        justify-content: flex-start;
+      }
+
+      .proof-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .store-inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    @media (max-width: 640px) {
+      :root { --nav-h: 68px; }
+
+      .container,
+      .nav-inner { width: min(100% - 1.5rem, var(--max)); }
+
+      .hero-inner { width: min(100% - 1.5rem, 780px); }
+      section { padding: 4.5rem 0; }
+      .hero { padding: calc(var(--nav-h) + 1rem) 0 3.75rem; }
+      .hero-visual { width: min(78vw, 280px); }
+      .hero-brand { font-size: clamp(2.3rem, 12vw, 3.2rem); }
+      .hero h1 { max-width: none; }
+      .hero-scroll { display: none; }
+      .steps { grid-template-columns: 1fr; }
+      .contact-link { width: 100%; min-width: 0; }
+      .nav-brand img { height: 42px; }
+      .btn-solid.nav-cta { font-size: 0.82rem; padding: 0.65rem 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#home" class="nav-brand" aria-label="SmartStick">
+        <img src="logo.png" alt="SmartStick" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#store">المتجر</a></li>
+        <li><a href="#facebook">فيسبوك</a></li>
+        <li><a href="#why">لماذا نحن</a></li>
+        <li><a href="#tech">التقنيات</a></li>
+        <li><a href="#process">كيف نعمل</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-solid nav-cta">ابدأ مشروعك</a>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-visual">
+        <img src="logo.png" alt="SmartStick" />
+      </div>
+      <div class="hero-brand">Smart<span>Stick</span></div>
+      <div class="hero-line" aria-hidden="true"></div>
+      <h1>حوّل فكرتك إلى مشروع هندسي جاهز للتسليم</h1>
+      <p class="hero-copy">مشاريع تخرج، Raspberry Pi و Arduino، وطباعة ستيكرات — تنفيذ احترافي من الفكرة حتى التسليم.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-accent">ابدأ مشروعك</a>
+        <a href="#services" class="btn btn-line">تعرّف على خدماتنا</a>
+      </div>
+    </div>
+
+    <a href="#services" class="hero-scroll" aria-label="انتقل إلى الخدمات">
+      تصفّح
+      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </a>
+  </section>
+
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">خدماتنا</span>
+        <h2>حلول تقنية متكاملة في <em>مكان واحد</em></h2>
+        <p>من الفكرة إلى التسليم: برمجة، إلكترونيات، توثيق أكاديمي، وتصميم مطبوع بجودة عالية.</p>
+      </div>
+
+      <div class="service-list">
+        <article class="service-row reveal">
+          <div class="service-index" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+          <h3>مشاريع التخرج الهندسية</h3>
+          <p>تنفيذ مشاريع هندسة الحاسوب والكهرباء والميكاترونيكس وعلوم الحاسوب، مع تقرير وعرض تقديمي.</p>
+          <div class="service-meta">
+            <span>C++ / Python</span>
+            <span>تقرير كامل</span>
+            <span>دعم بعد التسليم</span>
+          </div>
+        </article>
+
+        <article class="service-row reveal">
+          <div class="service-index" aria-hidden="true"><i class="fa-brands fa-raspberry-pi"></i></div>
+          <h3>مشاريع Raspberry Pi</h3>
+          <p>أنظمة ذكاء اصطناعي، بث فيديو، تحكم عن بعد، ومشاريع IoT متكاملة على Raspberry Pi 4/5.</p>
+          <div class="service-meta">
+            <span>Raspberry Pi</span>
+            <span>IoT</span>
+            <span>Linux</span>
+          </div>
+        </article>
+
+        <article class="service-row reveal">
+          <div class="service-index" aria-hidden="true"><i class="fa-solid fa-microchip"></i></div>
+          <h3>مشاريع Arduino</h3>
+          <p>روبوتات، أتمتة منزلية، أجهزة استشعار، وأنظمة تحكم ذكية مع توصيل وبرمجة كاملة.</p>
+          <div class="service-meta">
+            <span>Arduino Uno/Mega</span>
+            <span>Sensors</span>
+            <span>Robotics</span>
+          </div>
+        </article>
+
+        <article class="service-row reveal">
+          <div class="service-index" aria-hidden="true"><i class="fa-solid fa-tags"></i></div>
+          <h3>طباعة الستيكرات</h3>
+          <p>تصميم وطباعة ستيكرات بألوان ثابتة وجودة عالية للمنتجات، الشركات، والفعاليات.</p>
+          <div class="service-meta">
+            <span>طباعة UV</span>
+            <span>تصميم خاص</span>
+            <span>مقاومة الماء</span>
+          </div>
+        </article>
+
+        <article class="service-row reveal">
+          <div class="service-index" aria-hidden="true"><i class="fa-solid fa-comments"></i></div>
+          <h3>استشارات تقنية</h3>
+          <p>جلسة مجانية لاختيار التقنيات المناسبة وتحليل جدوى الفكرة قبل البدء بالتنفيذ.</p>
+          <div class="service-meta">
+            <span>مجانية</span>
+            <span>تحليل الجدوى</span>
+          </div>
+        </article>
+
+        <article class="service-row reveal">
+          <div class="service-index" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></div>
+          <h3>تقارير ووثائق تقنية</h3>
+          <p>تقارير بمعايير أكاديمية، مخططات UML، ورسوم تدفق جاهزة للتسليم والعرض.</p>
+          <div class="service-meta">
+            <span>IEEE</span>
+            <span>UML</span>
+            <span>Flowcharts</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="store" id="store">
+    <div class="container store-inner">
+      <div>
+        <span class="eyebrow">متجر SmartStick</span>
+        <h2>تسوّق إلكترونيات وستيكرات من <em>متجرنا الرسمي</em></h2>
+        <p class="store-copy">
+          أجهزة IoT، قطع إلكترونية، وستيكرات مميزة — جاهزة للطلب مباشرة من متجر SmartStick.
+        </p>
+        <div class="store-tags">
+          <span><i class="fa-solid fa-microchip" aria-hidden="true"></i> إلكترونيات</span>
+          <span><i class="fa-solid fa-wifi" aria-hidden="true"></i> أجهزة IoT</span>
+          <span><i class="fa-solid fa-tags" aria-hidden="true"></i> ستيكرات</span>
+        </div>
+        <div class="store-actions">
+          <a class="btn btn-store" href="https://store.smartstick-iq.com/" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+            زيارة المتجر
+          </a>
+          <a class="btn btn-line" href="https://store.smartstick-iq.com/" target="_blank" rel="noopener noreferrer">
+            تصفّح المنتجات
+          </a>
+        </div>
+      </div>
+
+      <aside class="store-panel reveal" aria-label="معلومات المتجر">
+        <div class="store-panel-top">
+          <img src="logo.png" alt="" />
+          <div>
+            <strong>سمارت ستك</strong>
+            <span>store.smartstick-iq.com</span>
+          </div>
+        </div>
+        <div class="store-stats">
+          <div class="store-stat">
+            <strong>+150</strong>
+            <span>منتج متاح</span>
+          </div>
+          <div class="store-stat">
+            <strong>24/7</strong>
+            <span>طلب أونلاين</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="store facebook" id="facebook">
+    <div class="container store-inner">
+      <div>
+        <span class="eyebrow">صفحتنا على فيسبوك</span>
+        <h2>تابع <em>SmartStick</em> وآخر مشاريعنا وعروضنا</h2>
+        <p class="store-copy">
+          مشاريع التخرج، Arduino، Raspberry Pi، وطباعة الستيكرات — تحديثات يومية ونصائح تقنية على صفحتنا الرسمية.
+        </p>
+        <div class="store-tags">
+          <span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> مشاريع تخرج</span>
+          <span><i class="fa-brands fa-raspberry-pi" aria-hidden="true"></i> Raspberry Pi</span>
+          <span><i class="fa-solid fa-microchip" aria-hidden="true"></i> Arduino</span>
+        </div>
+        <div class="store-actions">
+          <a class="btn btn-facebook" href="https://www.facebook.com/smartstickiq" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+            زيارة الصفحة
+          </a>
+          <a class="btn btn-line" href="https://www.facebook.com/smartstickiq" target="_blank" rel="noopener noreferrer">
+            متابعة الآن
+          </a>
+        </div>
+      </div>
+
+      <aside class="store-panel reveal" aria-label="صفحة فيسبوك">
+        <div class="store-panel-top">
+          <div class="fb-badge" aria-hidden="true"><i class="fa-brands fa-facebook-f"></i></div>
+          <div>
+            <strong>SmartStick - سمارت ستك</strong>
+            <span>facebook.com/smartstickiq</span>
+          </div>
+        </div>
+        <div class="store-stats">
+          <div class="store-stat">
+            <strong>1.1k</strong>
+            <span>إعجاب</span>
+          </div>
+          <div class="store-stat">
+            <strong>1.1k</strong>
+            <span>متابع</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="proof" id="why">
+    <div class="container proof-grid">
+      <div>
+        <div class="section-head">
+          <span class="eyebrow">لماذا SmartStick؟</span>
+          <h2>التزام واضح بـ<em>الجودة</em> والمواعيد</h2>
+          <p>نعمل مع طلاب الهندسة وعلوم الحاسوب بمعايير عملية تقلّل المخاطر قبل يوم التسليم.</p>
+        </div>
+
+        <div class="proof-points">
+          <div class="proof-point reveal">
+            <div class="proof-icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></div>
+            <div>
+              <h3>تسليم في الموعد</h3>
+              <p>جدول زمني واضح وتحديثات دورية طوال فترة التنفيذ.</p>
+            </div>
+          </div>
+
+          <div class="proof-point reveal">
+            <div class="proof-icon" aria-hidden="true"><i class="fa-solid fa-gears"></i></div>
+            <div>
+              <h3>فريق تقني متخصص</h3>
+              <p>خبرة عملية في البرمجة، الإلكترونيات، والأنظمة المدمجة.</p>
+            </div>
+          </div>
+
+          <div class="proof-point reveal">
+            <div class="proof-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+              <h3>دعم بعد التسليم</h3>
+              <p>مرافقة مجانية حتى العرض النهائي والتقييم.</p>
+            </div>
+          </div>
+
+          <div class="proof-point reveal">
+            <div class="proof-icon" aria-hidden="true"><i class="fa-solid fa-wallet"></i></div>
+            <div>
+              <h3>أسعار مناسبة للطلاب</h3>
+              <p>عروض واضحة وخيارات دفع مرنة دون التنازل عن الجودة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="proof-panel" aria-label="مؤشرات الأداء">
+        <h3>أرقام تتكلم عنّا</h3>
+        <div class="metrics">
+          <div class="metric">
+            <strong data-count="200" data-prefix="+">+200</strong>
+            <span>مشروع منجز</span>
+          </div>
+          <div class="metric">
+            <strong data-count="150" data-prefix="+">+150</strong>
+            <span>عميل راضٍ</span>
+          </div>
+          <div class="metric">
+            <strong>98%</strong>
+            <span>نسبة نجاح المشاريع</span>
+          </div>
+          <div class="metric">
+            <strong>24h</strong>
+            <span>متوسط وقت الرد</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="tech" id="tech">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">التقنيات</span>
+        <h2>نعمل بـ<em>أدوات حديثة</em> ومجربة</h2>
+        <p>نختار التقنية المناسبة لكل مشروع — لا أكثر مما تحتاج، ولا أقل مما يضمن النتيجة.</p>
+      </div>
+      <div class="tech-strip">
+        <div class="tech-chip reveal"><i class="fa-brands fa-python"></i><span>Python</span></div>
+        <div class="tech-chip reveal"><i class="fa-solid fa-code"></i><span>C / C++</span></div>
+        <div class="tech-chip reveal"><i class="fa-solid fa-microchip"></i><span>Arduino</span></div>
+        <div class="tech-chip reveal"><i class="fa-brands fa-raspberry-pi"></i><span>Raspberry Pi</span></div>
+        <div class="tech-chip reveal"><i class="fa-solid fa-network-wired"></i><span>IoT / MQTT</span></div>
+        <div class="tech-chip reveal"><i class="fa-solid fa-eye"></i><span>OpenCV / AI</span></div>
+        <div class="tech-chip reveal"><i class="fa-solid fa-wifi"></i><span>WiFi / Bluetooth</span></div>
+        <div class="tech-chip reveal"><i class="fa-solid fa-pen-ruler"></i><span>تصميم وطباعة</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">كيف نعمل</span>
+        <h2>أربع خطوات واضحة حتى <em>التسليم</em></h2>
+        <p>مسار عمل بسيط يبقيك على اطلاع من أول رسالة حتى تسليم المشروع.</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <div class="step-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></div>
+          <h3>تواصل معنا</h3>
+          <p>أرسل فكرتك عبر الهاتف أو واتساب وسنرد بسرعة.</p>
+        </article>
+        <article class="step reveal">
+          <div class="step-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-list"></i></div>
+          <h3>التحليل والعرض</h3>
+          <p>نحدد المتطلبات والتكلفة والجدول الزمني بوضوح.</p>
+        </article>
+        <article class="step reveal">
+          <div class="step-icon" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3>التنفيذ</h3>
+          <p>يبدأ التطوير مع تحديثات دورية ومتابعة مستمرة.</p>
+        </article>
+        <article class="step reveal">
+          <div class="step-icon" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></div>
+          <h3>التسليم والدعم</h3>
+          <p>تستلم المشروع مع التوثيق ودعم مجاني بعده.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container contact-inner">
+      <span class="eyebrow">تواصل معنا</span>
+      <h2>جاهز تبدأ مشروعك؟</h2>
+      <p>راسلنا الآن — نساعدك على تحويل الفكرة إلى مشروع قابل للتسليم والعرض.</p>
+
+      <div class="contact-actions">
+        <a class="contact-link" href="tel:07830200030">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          <span>
+            <small>اتصل بنا مباشرة</small>
+            <strong>07830200030</strong>
+          </span>
+        </a>
+
+        <a class="contact-link whatsapp" href="https://wa.me/9647830200030" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          <span>
+            <small>واتساب</small>
+            <strong>راسلنا الآن</strong>
+          </span>
+        </a>
+      </div>
+
+      <p class="hours"><i class="fa-regular fa-clock" aria-hidden="true"></i> متاحون يومياً من 9 صباحاً حتى 11 مساءً</p>
+    </div>
+  </section>
+
+  <footer>
+    <img src="logo.png" alt="SmartStick" />
+    <p>© 2026 SmartStick — جميع الحقوق محفوظة</p>
+    <p>مشاريع تخرج · Raspberry Pi · Arduino · ستيكرات مميزة</p>
+    <p style="margin-top:0.75rem;display:flex;gap:1.25rem;justify-content:center;flex-wrap:wrap;">
+      <a href="https://store.smartstick-iq.com/" target="_blank" rel="noopener noreferrer" style="color:#7ec8e8;text-decoration:none;font-weight:600;">
+        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+        المتجر
+      </a>
+      <a href="https://www.facebook.com/smartstickiq" target="_blank" rel="noopener noreferrer" style="color:#7ec8e8;text-decoration:none;font-weight:600;">
+        <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+        فيسبوك
+      </a>
+    </p>
+  </footer>
+
+  <script>
+    const nav = document.getElementById("nav");
+
+    const onScroll = () => {
+      nav.classList.toggle("is-scrolled", window.scrollY > 24);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 6) * 60}ms`;
+      revealObserver.observe(el);
+    });
+
+    const metricsPanel = document.querySelector(".proof-panel");
+    if (metricsPanel) {
+      const metricsObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.querySelectorAll("[data-count]").forEach((el) => {
+              const target = Number(el.dataset.count);
+              const prefix = el.dataset.prefix || "";
+              let current = 0;
+              const step = target / 48;
+              const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                  current = target;
+                  clearInterval(timer);
+                }
+                el.textContent = `${prefix}${Math.floor(current)}`;
+              }, 20);
+            });
+            metricsObserver.disconnect();
+          });
+        },
+        { threshold: 0.4 }
+      );
+      metricsObserver.observe(metricsPanel);
+    }
+  </script>
+</body>
+</html>
